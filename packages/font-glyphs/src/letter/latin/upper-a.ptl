@@ -144,7 +144,8 @@ glyph-block Letter-Latin-Upper-A : begin
 			if fTonos : include : SetGrekUpperTonos : match bodyShape
 				[Just BODY-ROUND-TOP] : begin       0
 				__                    : if fSlabTop 0 : (RightSB - SB) * 0.2
-			include : AShape.Letter [DivFrame 1] bodyShape slabKind top Stroke
+			local df : if (para.gothios && bodyShape === BODY-STRAIGHT && slabKind === SLAB-NONE) [DivFrame 1 1 0.63] [DivFrame 1]
+			include : AShape.Letter df bodyShape slabKind top Stroke
 
 		create-glyph "ABar.\(suffix)" : glyph-proc
 			include [refer-glyph "A.\(suffix)"] AS_BASE ALSO_METRICS

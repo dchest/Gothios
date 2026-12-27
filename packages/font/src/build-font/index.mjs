@@ -1,3 +1,6 @@
+import { Anchor } from "@iosevka/geometry/anchor";
+import { Transform } from "@iosevka/geometry/transform";
+import { drawGothios } from "./gothios.mjs";
 import { buildGlyphs } from "@iosevka/font-glyphs";
 import { copyFontMetrics } from "@iosevka/font-glyphs/aesthetics";
 import { buildOtl } from "@iosevka/font-otl";
@@ -24,6 +27,17 @@ export async function buildFont(para, cache) {
 
 	// Build glyphs
 	let { glyphStore, fontMetrics } = buildGlyphs(para);
+	if (para.gothios) drawGothios(glyphStore, para);
+	if (para.gothios && para.gothiosAdvance) {
+		// Move mark attachment points before generating GPOS. Outlines move
+		// after conversion so the cached 500-unit drawings stay untouched.
+		const shift = Transform.Translate((para.gothiosAdvance - para.width) / 2, 0);
+		for (const g of glyphStore.glyphs()) {
+			if (g.advanceWidth !== para.width) continue;
+			for (const k in g.baseAnchors)
+				g.baseAnchors[k] = Anchor.transform(shift, g.baseAnchors[k]);
+		}
+	}
 	copyFontMetrics(fontMetrics, baseFont);
 	await TaskYield();
 

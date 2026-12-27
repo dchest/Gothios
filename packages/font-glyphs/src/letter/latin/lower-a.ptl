@@ -53,9 +53,14 @@ glyph-block Letter-Latin-Lower-A : begin
 						list
 							g4.up.start hookLeftX (XH - AHook) [heading Upward]
 							Arch.rhs XH (sw -- stroke) (swAfter -- fine)
-						list
-							g4 hookLeftX (XH - AHook)
-							HookStart XH (sw -- stroke)
+						if (para.gothios && stroke < 0.24 * df.width)
+							list
+								g4 hookLeftX (XH - AHook * 0.40) [heading {.x (-0.42 * HVContrast) .y 1}]
+								g4.right.mid [mix hookLeftX barRightX 0.49] (XH - O) [heading Rightward]
+								archv
+							list
+								g4 hookLeftX (XH - AHook)
+								HookStart XH (sw -- stroke)
 				flat barRightX [Math.max (XH - [SmoothB df]) (y0 + TINY + [HSwToV : Math.abs : TanSlope * [fallback fine stroke]])] [if fine [widths.rhs fine] nothing]
 				[if isMask corner curl] barRightX y0 [heading Downward]
 				if isMask { [corner hookLeftX y0] } {}

@@ -154,6 +154,14 @@ glyph-block Letter-Latin-Lower-Y : begin
 								arcvh
 								flat xCenter joinHeight3 [heading Rightward]
 								curl m joinHeight3 [heading Rightward]
+						(para.gothios && straightBar && bottomShape == BS-TURN && !doSlabTop && !doSlabBottom && !doSlabMotion && sw < 0.24 * (r - l)) : begin
+							local xTip : mix l sb 0.20
+							local xLow : mix xTip joinX 0.52
+							local tipRise : 0.73 * sw
+							list
+								ConnectZ me.yshrink
+								g4.left.mid [Arch.adjust-x.bot xLow sw] bottom [widths.rhs sw]
+								g4 xTip (bottom + tipRise) [heading {.x (-0.55 * HVContrast) .y (-1)}]
 						(bottomShape == BS-TURN) : list
 							ConnectZ me.yshrink
 							flat (me.yrstrokel - slabysize) bottom [widths.rhs sw]

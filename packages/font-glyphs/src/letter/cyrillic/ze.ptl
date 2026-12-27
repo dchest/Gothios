@@ -294,7 +294,10 @@ glyph-block Letter-Cyrillic-Ze : begin
 
 		create-glyph "cyrl/ze.\(suffix)" : glyph-proc
 			include : MarkSet.(mkXH)
+			local inset : if para.gothios (Width * 0.025) 0
 			local ze : CyrZe slabTop slabBot XH bottom
+				left   -- (SB + inset)
+				right  -- (RightSB - inset)
 				hook   -- SHook
 				barPos -- [if bottom 0.55 0.52]
 				ada    -- SmallArchDepthA

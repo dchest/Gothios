@@ -46,7 +46,7 @@ glyph-block Letter-Latin-Lower-F : begin
 
 	define [StdFShapeT sink df offset barleft sw] : sink
 		widths.lhs sw
-		g4 [Math.max (barleft + offset + [HSwToV : 2.125 * sw]) (df.rightSB + RBalance2 - (OX - O) - offset)] (Ascender - Hook * 0.75)
+		g4 [Math.max (barleft + offset + [HSwToV : 2.125 * sw]) (df.rightSB + RBalance2 - (OX - O) - offset + [if para.gothios (df.width * 0.045) 0])] (Ascender - Hook * [if para.gothios 0.55 0.75])
 		HookStart (Ascender - offset) (sw -- sw)
 		flat (barleft + offset) (Ascender - ArchDepthA * 0.8)
 		[if offset corner curl] (barleft + offset) 0 [heading Downward]
@@ -91,7 +91,7 @@ glyph-block Letter-Latin-Lower-F : begin
 
 		include : StdFShapeT dispiro df 0 barLeft0 Stroke
 		include : Translate (barLeft - barLeft0) 0
-		include : HCrossBar.top SB [mix df.leftSB df.rightSB m] bh
+		include : HCrossBar.top [if para.gothios (SB * 0.8) SB] [mix df.leftSB df.rightSB m] bh
 
 		include : match counterHook
 			[Just CH-NONE]          : SetPalatalHookPos barLeft

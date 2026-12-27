@@ -18,12 +18,12 @@ glyph-block Digits-One : begin
 			include : VBar.m (Middle + balance) 0 top
 			include : dispiro
 				flat (Middle - [HSwToV HalfStroke] + balance) top [widths.lhs topSW]
-				curl (Middle - [HSwToV : Stroke / 8] - HookX * 1.25 + balance) (top - Stroke / 8 - Hook * pTopSerif * (top / CAP))
+				curl (Middle - [HSwToV : Stroke / 8] - HookX * 1.25 + balance) (top - Stroke / 8 - Hook * pTopSerif * (top / CAP) * [if para.gothios 0.55 1])
 
 		export : define [FlatSerifed top balance pTopSerif] : glyph-proc
 			define topSW : AdviceStroke 3.5
 			include : VBar.m (Middle + balance) 0 top
-			include : HSerif.lt (Middle + balance - [HSwToV HalfStroke]) (top - Stroke / 8 - Hook * pTopSerif * (top / CAP)) (LongJut - [HSwToV HalfStroke])
+			include : HSerif.lt (Middle + balance - [HSwToV HalfStroke]) (top - Stroke / 8 - Hook * pTopSerif * (top / CAP) * [if para.gothios 0.55 1]) (LongJut - [HSwToV HalfStroke])
 
 		export : define [TopCut top balance pTopSerif] : glyph-proc
 			local sl : Middle + balance - [HSwToV HalfStroke]

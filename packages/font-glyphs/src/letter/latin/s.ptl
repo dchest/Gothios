@@ -51,8 +51,14 @@ glyph-block Letter-Latin-S : begin
 				[Just SLAB-CLASSICAL] : SerifedArcStart.RtlLhs df.rightSB top stroke Hook
 				[Just SLAB-INWARD] : InwardSlabArcStart.RtlLhs df.rightSB top stroke Hook
 				__ : list
-					g4 ((df.rightSB + 0) - SOTop) (top - Hook) [widths.lhs stroke]
-					HookStart top (sw -- stroke)
+					if (para.gothios && stroke < df.width * 0.22)
+						list
+							g4 (df.rightSB - 0.06 * df.width) (top - 0.10 * (top - bot)) [widths.lhs.heading stroke {.x (-0.55 * HVContrast) .y (-0.9)}]
+							g4.left.mid df.middle (top - O) [heading Leftward]
+							archv
+						list
+							g4 ((df.rightSB + 0) - SOTop) (top - Hook) [widths.lhs stroke]
+							HookStart top (sw -- stroke)
 			g4   ((df.leftSB  - 0) + SOTop) (top - archDepth)
 			~~~ [SNeck df (top - bot) stroke ess]
 			g4   ((df.rightSB + 0) - SOBot) (bot + archDepth) [widths.rhs stroke]
@@ -60,8 +66,14 @@ glyph-block Letter-Latin-S : begin
 				[Just SLAB-CLASSICAL] : SerifedArcEnd.RtlRhs df.leftSB bot stroke Hook
 				[Just SLAB-INWARD] : InwardSlabArcEnd.RtlRhs df.leftSB bot stroke Hook
 				__ : list
-					HookEnd bot (sw -- stroke)
-					g4 ((df.leftSB - 0) + SOBot) (bot + Hook)
+					if (para.gothios && stroke < df.width * 0.22)
+						list
+							arcvh
+							g4.left.mid df.middle (bot + O) [heading Leftward]
+							g4 (df.leftSB + 0.04 * df.width) (bot + 0.10 * (top - bot)) [heading {.x (-0.55 * HVContrast) .y (-0.9)}]
+						list
+							HookEnd bot (sw -- stroke)
+							g4 ((df.leftSB - 0) + SOBot) (bot + Hook)
 
 	define [RevSStrokeImpl df top bot st sb stroke refSwEss] : begin
 		local ess : refSwEss * (stroke / Stroke)
@@ -91,8 +103,14 @@ glyph-block Letter-Latin-S : begin
 				[Just SLAB-CLASSICAL] : SerifedArcStart.RtlLhs df.rightSB top stroke SHook
 				[Just SLAB-INWARD] : InwardSlabArcStart.RtlLhs df.rightSB top stroke SHook
 				__ : list
-					g4   ((df.rightSB + OX) - SOTop) (top - SHook) [widths.lhs stroke]
-					HookStart top (sw -- stroke)
+					if (para.gothios && stroke < df.width * 0.22)
+						list
+							g4 (df.rightSB - 0.06 * df.width) (top - 0.10 * (top - bot)) [widths.lhs.heading stroke {.x (-0.55 * HVContrast) .y (-0.9)}]
+							g4.left.mid df.middle (top - O) [heading Leftward]
+							archv
+						list
+							g4   ((df.rightSB + OX) - SOTop) (top - SHook) [widths.lhs stroke]
+							HookStart top (sw -- stroke)
 			g4   ((df.leftSB  - OX) + SOTop) (top - archDepth)
 			~~~ [SNeck df (top - bot) stroke ess]
 			g4   ((df.rightSB + OX) - SOBot) (bot + archDepth) [widths.rhs stroke]
@@ -112,8 +130,14 @@ glyph-block Letter-Latin-S : begin
 				[Just SLAB-CLASSICAL] : SerifedArcEnd.RtlRhs df.leftSB bot stroke SHook
 				[Just SLAB-INWARD] : InwardSlabArcEnd.RtlRhs df.leftSB bot stroke SHook
 				__ : list
-					HookEnd bot (sw -- stroke)
-					g4   ((df.leftSB - OX) + SOBot) (bot + SHook)
+					if (para.gothios && stroke < df.width * 0.22)
+						list
+							arcvh
+							g4.left.mid df.middle (bot + O) [heading Leftward]
+							g4 (df.leftSB + 0.04 * df.width) (bot + 0.10 * (top - bot)) [heading {.x (-0.55 * HVContrast) .y (-0.9)}]
+						list
+							HookEnd bot (sw -- stroke)
+							g4   ((df.leftSB - OX) + SOBot) (bot + SHook)
 
 	define [RevSmallSStrokeImpl df top bot st sb stroke refSwEss] : begin
 		local ess : refSwEss * (stroke / Stroke)

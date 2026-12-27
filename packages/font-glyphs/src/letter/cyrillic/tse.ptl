@@ -11,7 +11,8 @@ glyph-block Letter-Cyrillic-Tse : begin
 
 	define [CyrTseShape top fRev] : glyph-proc
 		include : VBar.l SB      0 top
-		include : VBar.r RightSB 0 top
+		local stemRight : if (para.gothios && top == XH && !fRev) (RightSB - Width * 0.045) RightSB
+		include : VBar.r stemRight 0 top
 		include : HBar.b SB RightSB 0
 		include : if fRev
 			CyrDescender.lSideJut SB      0

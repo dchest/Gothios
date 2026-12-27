@@ -26,7 +26,7 @@ glyph-block Letter-Cyrillic-El : begin
 	glyph-block-export CyrElShape
 	define [CyrElShape left right top bodyType slabType _sw] : glyph-proc
 		local sw : fallback _sw Stroke
-		local xTopLeft : mix left right 0.075
+		local xTopLeft : mix left right [if para.gothios 0.29 0.075]
 		local xBotLeft : mix SB 0 : if SLAB 1.00 0.75
 		include : match bodyType
 			[Just BODY-TAILED]   : RightwardTailedBar right 0 top sw
@@ -36,7 +36,7 @@ glyph-block Letter-Cyrillic-El : begin
 		include : LegShape
 			ztop -- [Point.fromXY Point.Type.Corner xTopLeft top]
 			zbot -- [Point.fromXY Point.Type.Corner xBotLeft 0]
-			xmid -- xTopLeft
+			xmid -- [if para.gothios [mix xTopLeft xBotLeft 0.14] xTopLeft]
 			sw   -- sw
 
 		include : tagged 'serifLT' : match slabType

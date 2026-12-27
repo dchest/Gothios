@@ -96,8 +96,14 @@ glyph-block Letter-Latin-Lower-G : begin
 				widths.rhs sw
 				[if (sink == spiro-outline) corner flat] (df.rightSB - offset) yTop [heading Downward]
 				curl (df.rightSB - offset) (Descender + ada)
-				HookEnd (Descender + offset) (sw -- sw)
-				g4   (df.leftSB  + offset) (Descender + SHook)
+				if (para.gothios && sw < df.width * 0.23)
+					list
+						arcvh
+						g4.left.mid df.middle (Descender + offset + O) [heading Leftward]
+						g4 (df.leftSB + offset + 0.06 * df.width) (Descender + 0.065 * XH) [heading {.x (-0.42 * HVContrast) .y (-1)}]
+					list
+						HookEnd (Descender + offset) (sw -- sw)
+						g4   (df.leftSB  + offset) (Descender + SHook)
 				if (sink == spiro-outline) { [corner df.leftSB XH] } {}
 
 		export : define [BentHook df y0 _ada _adb] : BentHookT dispiro df y0 0 df.mvs _ada _adb

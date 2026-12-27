@@ -34,7 +34,7 @@ glyph-block Letter-Cyrillic-De : begin
 	glyph-block-export CyrDeShape
 	define [CyrDeShape fCapital top left right _sw _desc] : glyph-proc
 		local descenderOverflow : if SLAB SideJut : (right - left) * 0.075
-		local xTopLeft  : mix left right : StrokeWidthBlend 0.15 0.10
+		local xTopLeft  : mix left right : if para.gothios 0.29 : StrokeWidthBlend 0.15 0.10
 		local xTopRight : mix left right : StrokeWidthBlend 0.95 0.96
 		local swOuter : fallback _sw Stroke
 		local swInner : Math.min
@@ -48,7 +48,7 @@ glyph-block Letter-Cyrillic-De : begin
 		include : dispiro
 			widths.lhs swInner
 			flat xTopLeft top [heading Downward]
-			curl xTopLeft [mix top (0 + swOuter + TailY - swInner / 2) 0.75]
+			curl [if para.gothios [mix xTopLeft left 0.19] xTopLeft] [mix top (0 + swOuter + TailY - swInner / 2) [if para.gothios 0.53 0.75]]
 			g4   left     (0 + swOuter)
 
 		include : if SLAB

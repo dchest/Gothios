@@ -1,0 +1,133 @@
+[buildPlans.Gothios]
+family = "Gothios"
+webfontFormats = ["WOFF2", "TTF"]
+spacing = "fixed"
+serifs = "sans"
+
+[buildPlans.Gothios.variants.design]
+capital-a = "straight-serifless"
+capital-g = "toothed-serifless-hooked"
+capital-i = "short-serifed"
+capital-j = "serifed"
+capital-m = "hanging-serifless"
+capital-q = "crossing"
+capital-r = "straight-serifless"
+capital-w = "straight-serifless"
+a = "double-storey-serifless"
+b = "toothed-serifless"
+d = "toothed-serifless"
+f = "serifless-crossbar-at-x-height"
+g = "single-storey-serifless"
+i = "hooky"
+j = "serifed"
+l = "hooky"
+m = "serifless"
+p = "eared-serifless"
+q = "straight-serifless"
+u = "toothed-serifless"
+r = "serifless"
+t = "bent-hook-short-neck"
+w = "straight-serifless"
+y = "straight-turn-serifless"
+zero = "oval-unslashed"
+one = "base"
+two = "curly-neck-serifless"
+three = "two-arcs"
+four = "closed-serifless"
+five = "oblique-arched-serifless"
+six = "closed-contour"
+seven = "straight-serifless"
+nine = "closed-contour"
+tittle = "round"
+punctuation-dot = "round"
+ampersand = "closed"
+number-sign = "slanted-tall"
+at = "threefold"
+asterisk = "penta-high"
+
+# Cyrillic has independent selectors even for letters sharing Latin shapes.
+cyrl-a = "double-storey-serifless"
+cyrl-ve = "standard-serifless"
+cyrl-capital-zhe = "symmetric-connected"
+cyrl-zhe = "symmetric-connected"
+cyrl-capital-ze = "serifless"
+cyrl-ze = "serifless"
+cyrl-capital-ka = "straight-serifless"
+cyrl-ka = "straight-serifless"
+cyrl-el = "straight"
+cyrl-em = "hanging-serifless"
+cyrl-er = "eared-serifless"
+cyrl-capital-u = "straight-turn-serifless"
+cyrl-u = "straight-turn-serifless"
+cyrl-ef = "serifless"
+cyrl-che = "standard"
+cyrl-capital-yeri = "corner"
+cyrl-yeri = "corner"
+cyrl-capital-yery = "corner"
+cyrl-yery = "corner"
+cyrl-capital-e = "serifless"
+cyrl-e = "serifless"
+cyrl-capital-ya = "straight-serifless"
+cyrl-ya = "straight-serifless"
+
+[buildPlans.Gothios.variants.italic]
+a = "single-storey-serifless"
+f = "tailed-crossbar-at-x-height"
+i = "tailed-serifed"
+k = "straight-serifless"
+l = "tailed-serifed"
+
+[buildPlans.Gothios.metricOverride]
+gothios = 1
+cap = 694
+ascender = 694
+# Tighter spacing and smoothly rounded bowls, without changing
+# advance width, x-height, leading, or the prescribed weight grades.
+sb = "default_sb * 0.85"
+archDepth = "default_archDepth * 1.42"
+smallArchDepth = "default_smallArchDepth * 1.22"
+
+[buildPlans.Gothios.weights.Light]
+shape = 300
+menu  = 300
+css   = 300
+
+[buildPlans.Gothios.weights.Regular]
+shape = 400
+menu  = 400
+css   = 400
+
+[buildPlans.Gothios.weights.Medium]
+shape = 500
+menu  = 500
+css   = 500
+
+[buildPlans.Gothios.weights.Bold]
+shape = 700
+menu  = 700
+css   = 700
+
+[buildPlans.Gothios.widths.Normal]
+shape = 500
+menu  = 5
+css   = "normal"
+
+[buildPlans.Gothios.slopes.Upright]
+angle = 0
+shape = "upright"
+menu  = "upright"
+css   = "normal"
+
+[buildPlans.Gothios.slopes.Italic]
+angle = 9.4
+shape = "italic"
+menu  = "italic"
+css   = "italic"
+
+# Width mappings (style => shape width, menu width, CSS stretch)
+#   Shape width   : affects the shape of the glyphs
+#   Menu width    : affects the font menu name
+#   CSS stretch   : affects the webfont CSS "font-stretch" property
+#
+# IMPORTANT : Currently "shape" property only support 3 ... 9
+#              and "menu" only support 1 ... 9

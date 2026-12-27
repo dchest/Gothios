@@ -23,10 +23,11 @@ glyph-block Letter-Greek-Upper-Gamma: begin
 	define kSB 1.5
 	define xGammaBarLeft : mix 0 SB kSB
 	define xGammaTopRight : RightSB - 0.75 * OX
-	define [GammaShape top bot slabType] : glyph-proc
-		include : LeaningAnchor.Below.VBar.l xGammaBarLeft
-		include : tagged 'strokeV' : VBar.l xGammaBarLeft bot top
-		include : tagged 'strokeH' : HBar.t (xGammaBarLeft - O) xGammaTopRight top
+	define [GammaShape top bot slabType _left _right] : glyph-proc
+		local stemLeft : fallback _left xGammaBarLeft
+		include : LeaningAnchor.Below.VBar.l stemLeft
+		include : tagged 'strokeV' : VBar.l stemLeft bot top
+		include : tagged 'strokeH' : HBar.t (stemLeft - O) [fallback _right xGammaTopRight] top
 		match slabType
 			[Just SLAB-ALL] : begin
 				include : tagged 'serifLT' : HSerif.lt xGammaBarLeft  top SideJut
@@ -88,7 +89,10 @@ glyph-block Letter-Greek-Upper-Gamma: begin
 
 		create-glyph "cyrl/ghe.upright.\(suffix)" : glyph-proc
 			include : MarkSet.e
-			include : GammaShape XH 0 slabType
+			local inset : if para.gothios (Width * 0.075) 0
+			local shift : if para.gothios (Width * 0.025) 0
+			local left : if para.gothios (SB + 0.75 * OX + inset + shift) xGammaBarLeft
+			include : GammaShape XH 0 slabType left (xGammaTopRight - inset + shift)
 
 		create-glyph "cyrl/gheDescender.upright.\(suffix)" : glyph-proc
 			include [refer-glyph "cyrl/ghe.upright.\(suffix)"] AS_BASE ALSO_METRICS

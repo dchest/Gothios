@@ -152,7 +152,8 @@ export : define [calculateMetrics para] : begin
 
 	define DToothlessRise : Hook / 4 + Stroke / 16
 
-	define ShoulderFine : Math.min (Stroke * para.shoulderFineMin) : AdviceStroke 24
+	# Keep joins substantial at text weights and leave room for heavy counters.
+	define ShoulderFine : Math.min (Stroke * para.shoulderFineMin) : AdviceStroke [if para.gothios 4.5 24]
 	define TightBendInnerDiameter : Math.max (XH / 32) : AdviceStroke2 24 32 XH
 	define TightBendInnerRadius   : TightBendInnerDiameter / 2
 

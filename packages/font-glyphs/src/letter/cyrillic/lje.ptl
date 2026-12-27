@@ -13,7 +13,7 @@ glyph-block Letter-Cyrillic-Lje : begin
 
 	define [CyrLjeShape Yeri df top] : glyph-proc
 		local sw : df.adviceThinnerStroke2 3 3 top
-		local xTopLeft : mix df.leftSB df.rightSB 0.025
+		local xTopLeft : mix df.leftSB df.rightSB [if para.gothios 0.145 0.025]
 		local xBotLeft : mix df.leftSB 0 : if SLAB 1.00 0.75
 		local jut : Math.min
 			Jut - [HSwToV : 0.5 * (Stroke - sw)]
@@ -21,7 +21,7 @@ glyph-block Letter-Cyrillic-Lje : begin
 		include : LegShape
 			ztop -- [Point.fromXY Point.Type.Corner xTopLeft top]
 			zbot -- [Point.fromXY Point.Type.Corner xBotLeft 0]
-			xmid -- xTopLeft
+			xmid -- [if para.gothios [mix xTopLeft xBotLeft 0.14] xTopLeft]
 			sw   -- sw
 		include : Yeri top
 			left   -- (df.middle - [HSwToV : 0.5 * sw])

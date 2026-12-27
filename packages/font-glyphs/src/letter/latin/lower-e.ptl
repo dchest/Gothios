@@ -28,8 +28,14 @@ glyph-block Letter-Latin-Lower-E : begin
 			[Just SLAB-CLASSICAL] : SerifedArcEnd.LtrLhs df.rightSB 0 stroke hook
 			[Just SLAB-INWARD] : InwardSlabArcEnd.LtrLhs df.rightSB 0 stroke hook
 			__ : list
-				HookEnd 0 (sw -- stroke) (suppressSwash -- isClockwise)
-				g4 (df.rightSB - [if doSwash 0 0.5] * OX) [SmallEHook top stroke hook doSwash]
+				if (para.gothios && stroke < df.width * 0.23)
+					list
+						arcvh
+						g4.right.mid df.middle O [heading Rightward]
+						g4 (df.rightSB - 0.04 * df.width) (0.08 * top) [heading {.x (-0.50 * HVContrast) .y 1}]
+					list
+						HookEnd 0 (sw -- stroke) (suppressSwash -- isClockwise)
+						g4 (df.rightSB - [if doSwash 0 0.5] * OX) [SmallEHook top stroke hook doSwash]
 
 	define [SmallETerminalSerif df top stroke hook tailSlab isClockwise] : match tailSlab
 		[Just SLAB-CLASSICAL] : ArcEndSerif.R       df.rightSB 0 stroke hook

@@ -20,7 +20,7 @@ glyph-block Letter-Cyrillic-Yu : begin
 
 		local shift : df.width - subDf.width
 		include : with-transform [ApparentTranslate shift 0]
-			OShape oTop 0 subDf.leftSB subDf.rightSB sw (ada * 0.75 * df.adws) (adb * 0.75 * df.adws)
+			OShape oTop 0 subDf.leftSB subDf.rightSB sw (ada * [if para.gothios 0.84 0.75] * df.adws) (adb * [if para.gothios 0.84 0.75] * df.adws)
 
 		include : Iotation.[if (slabType === SLAB-BULGARIAN) 'ascender' 'full'] df top
 			hBarRight -- (((subDf.leftSB + OX) + [HSwToV : 0.5 * sw]) + shift)
@@ -52,7 +52,7 @@ glyph-block Letter-Cyrillic-Yu : begin
 		local gap : 0.375 * (df.rightSB - df.leftSB) - [HSwToV : 0.25 * sw] + sw / 16
 		local subDf : DivFrame [Math.min ((df.width - gap) / Width) (0.75 * df.adws)] 2
 
-		include : OShape oTop 0 subDf.leftSB subDf.rightSB sw (ada * 0.75 * df.adws) (adb * 0.75 * df.adws)
+		include : OShape oTop 0 subDf.leftSB subDf.rightSB sw (ada * [if para.gothios 0.84 0.75] * df.adws) (adb * [if para.gothios 0.84 0.75] * df.adws)
 
 		local useItalicShape : para.isItalic && slabType !== SLAB-ALL
 		include : Iotation.RevShape df top

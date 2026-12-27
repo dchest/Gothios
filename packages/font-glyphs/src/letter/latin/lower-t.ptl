@@ -41,7 +41,7 @@ glyph-block Letter-Latin-Lower-T : begin
 
 		define [xCrossBarPos df sym] : match sym
 			([Just SYM-LEFT] || [Just SYM-PR-LEFT]) { ([BarLeftPos df sym] + TanSlope * Stroke) ([xSmallTCrossRefT df] + LongJut * [Math.sqrt df.adws]) }
-			__                        { ([xSmallTCrossRefT df] - LongJut * [Math.sqrt df.adws]) ([xSmallTCrossRefT df] + LongJut * [Math.sqrt df.adws]) }
+			__                        { ([xSmallTCrossRefT df] - LongJut * [Math.sqrt df.adws] * [if para.gothios 1.16 1]) ([xSmallTCrossRefT df] + LongJut * [Math.sqrt df.adws] * [if para.gothios 1.16 1]) }
 
 		define [xHookTerminal df sym] : match sym
 			[Just SYM-LEFT] : begin df.rightSB
@@ -61,8 +61,14 @@ glyph-block Letter-Latin-Lower-T : begin
 				widths.lhs sw
 				[if (sink == spiro-outline) corner flat] (offset + xLeft) top [heading Downward]
 				curl (offset + xLeft) (bot + adb)
-				HookEnd (bot + offset) (sw -- sw)
-				g4 (xHook - offset) (bot + yHook)
+				if (para.gothios && sw < df.width * 0.22)
+					list
+						arcvh
+						g4.right.mid [mix xLeft xHook 0.52] (bot + offset + O) [heading Rightward]
+						g4 (xHook - offset) (bot + 0.12 * XH) [heading {.x (-0.65 * HVContrast) .y 0.8}]
+					list
+						HookEnd (bot + offset) (sw -- sw)
+						g4 (xHook - offset) (bot + yHook)
 				if (sink == spiro-outline) { [corner (xHook - offset) top] } {}
 
 		export : define [CrossBar df sym] : begin

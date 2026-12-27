@@ -264,3 +264,37 @@ export function Bez3WithTransform(arc, tf) {
 		Point.transformedXY(tf, Point.Type.Corner, arc.d.x, arc.d.y),
 	);
 }
+
+// Expand a tangent-continuous cubic or linear centerline with a circular pen.
+// Closed paths have two contours. Open paths have a semicircle at each end.
+export function strokeCenterline(sink, radius, start, segments) {
+	const first = new Vec2(...start);
+	let end = first;
+	const left = [],
+		right = [];
+	for (const segment of segments) {
+		const next = new Vec2(...segment.slice(-2));
+		const arc =
+			segment.length === 2
+				? new TypoGeom.Arcs.StraightSegment(end, next)
+				: new TypoGeom.Arcs.Bez3(
+						end,
+						new Vec2(...segment.slice(0, 2)),
+						new Vec2(...segment.slice(2, 4)),
+						next,
+					);
+		left.push(new OffsetCurve(arc, radius, 1));
+		right.unshift(new TypoGeom.Arcs.Reverted(new OffsetCurve(arc, -radius, 1)));
+		end = next;
+	}
+	const cap = (p, a, b) => new RoundCapCurve(false, 1, p, a.at(-1).eval(1), p, b[0].eval(0));
+	const paths =
+		first.x === end.x && first.y === end.y
+			? [left, right]
+			: [[...left, cap(end, left, right), ...right, cap(first, right, left)]];
+	TypoGeom.ShapeConv.transferBezArcShape(
+		TypoGeom.ShapeConv.convertShapeToBez3(paths, GEOMETRY_PRECISION),
+		sink,
+		GEOMETRY_PRECISION,
+	);
+}

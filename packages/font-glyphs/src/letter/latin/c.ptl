@@ -35,8 +35,14 @@ glyph-block Letter-Latin-C : begin
 				curl [Arch.adjust-x.top df.middle (sw -- sw)] (top - offset)
 				archv
 			__ : list
-				g4   (df.rightSB - offset) (top - [fallback hook Hook])
-				HookStart (top - offset) (sw -- sw) (o -- oy)
+				if (para.gothios && top == XH && sw < df.width * 0.23)
+					list
+						g4 (df.rightSB - offset) (top - 0.13 * top) [heading {.x (-0.68 * HVContrast) .y (-0.8)}]
+						g4.left.mid df.middle (top - offset - O) [heading Leftward]
+						archv
+					list
+						g4   (df.rightSB - offset) (top - [fallback hook Hook])
+						HookStart (top - offset) (sw -- sw) (o -- oy)
 		flatside.ld (df.leftSB + offset) bot top ada adb ox
 		match sb
 			[Just SLAB-CLASSICAL] : SerifedArcEnd.LtrLhs (df.rightSB - offset) bot sw [fallback hook Hook] ob (o -- oy)
@@ -46,8 +52,14 @@ glyph-block Letter-Latin-C : begin
 				flat [Arch.adjust-x.bot df.middle (sw -- sw)] (bot + offset)
 				curl (df.width - offset) (bot + offset)
 			__ : list
-				HookEnd (bot + offset) (sw -- sw) (o -- oy)
-				g4   (df.rightSB - offset) (bot + [fallback hook Hook])
+				if (para.gothios && top == XH && sw < df.width * 0.23)
+					list
+						arcvh
+						g4.right.mid df.middle (bot + offset + O) [heading Rightward]
+						g4 (df.rightSB - offset) (bot + 0.13 * top) [heading {.x (-0.68 * HVContrast) .y 0.8}]
+					list
+						HookEnd (bot + offset) (sw -- sw) (o -- oy)
+						g4   (df.rightSB - offset) (bot + [fallback hook Hook])
 
 	define [RevCShapeT sink offset df st sb top bot ada adb hook sw ob ox oy] : sink
 		widths.rhs sw

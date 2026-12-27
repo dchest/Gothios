@@ -52,7 +52,7 @@ glyph-block Letter-Latin-Lower-J : begin
 				flat (xMiddle + [HSwToV HalfStroke]) top [heading Downward]
 				curl (xMiddle + [HSwToV HalfStroke]) (Descender + ArchDepthA)
 				HookEnd Descender
-				g4 hookx (Descender + JHook)
+				g4 hookx (Descender + JHook * [if para.gothios 1.4 1])
 
 		export : define [NarrowBentHook df top xMiddle] : glyph-proc
 			local pAdaptive : if (para.advanceScaleF < 1) ((1 - df.adws) / (1 - para.advanceScaleF)) 0

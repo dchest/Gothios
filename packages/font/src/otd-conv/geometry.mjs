@@ -1,3 +1,4 @@
+import { softenGothios } from "./gothios.mjs";
 import * as Geom from "@iosevka/geometry";
 import { BufferReader, BufferWriter } from "@iosevka/geometry/encoding";
 import { Point } from "@iosevka/geometry/point";
@@ -8,7 +9,41 @@ import { Ot } from "ot-builder";
 export function convertGlyphGeometryToProxy(cache, para, glyphStore) {
 	const converter = new GemetryConverter(cache, para);
 	for (const g of glyphStore.glyphs()) converter.analyze(g);
-	for (const g of glyphStore.glyphs()) converter.fill(g);
+	// Tiling symbols need square corners at cell boundaries.
+	const tiles = new Set();
+	if (para.gothios) {
+		for (const [start, end] of [
+			[0x2500, 0x259f],
+			[0x1fb00, 0x1fbff],
+		]) {
+			for (let cp = start; cp <= end; cp++)
+				tiles.add(glyphStore.queryByUnicode(cp));
+		}
+	}
+	for (const g of glyphStore.glyphs())
+		converter.fill(g, para.gothios && !tiles.has(g));
+	if (para.gothios && para.gothiosAdvance) {
+		const width = para.gothiosAdvance;
+		const dx = (width - para.width) / 2;
+		const cells = new Set([...glyphStore.glyphs()].filter(g => g.advanceWidth === para.width));
+		for (const g of cells) g.advanceWidth = width;
+		for (const g of glyphStore.glyphs()) {
+			const offset = cells.has(g) ? dx : 0;
+			const geo = g.geometry;
+			if (geo instanceof TrueTypeReferenceProxy) {
+				// Components already carry their own displacement.
+				g.geometry = new TrueTypeReferenceProxy(geo.refs.map(ref => ({
+					glyph: ref.glyph, y: ref.y, x: ref.x + offset - (cells.has(ref.glyph) ? dx : 0),
+				})));
+			} else if (offset && geo instanceof TrueTypeContourSetProxy) {
+				const tile = tiles.has(g);
+				const contours = geo.contourSet.contours.map(path => path.map(p =>
+					Ot.Glyph.Point.create(tile ? Math.round(p.x * width / para.width) : p.x + offset, p.y, p.kind)
+				));
+				g.geometry = new TrueTypeContourSetProxy(new Ot.Glyph.ContourSet(contours));
+			}
+		}
+	}
 }
 
 class GemetryConverter {
@@ -26,9 +61,14 @@ class GemetryConverter {
 			this.resultMap.set(g, this.#convertSimpleGeometry(g));
 		}
 	}
-	fill(g) {
+	fill(g, soften) {
 		const mapped = this.resultMap.get(g);
-		if (mapped) g.geometry = mapped;
+		if (soften && mapped instanceof TrueTypeContourSetProxy) {
+			// Keep the shared geometry cache independent of the build plan.
+			g.geometry = new TrueTypeContourSetProxy(
+				softenGothios(mapped.contourSet.contours, this.para.stroke),
+			);
+		} else if (mapped) g.geometry = mapped;
 		else g.geometry = new TrueTypeSpaceProxy();
 	}
 

@@ -57,7 +57,7 @@ glyph-block Letter-Latin-W : begin
 	define [WMidHeight df top bodyType midHClass] : match bodyType
 		[Just FORM-CURLY]    : top * 0.6
 		[Just FORM-VERTICAL] : top * 0.55
-		[Just FORM-STRAIGHT] : WMidHeightExt (top * 0.72) top bodyType midHClass
+		[Just FORM-STRAIGHT] : WMidHeightExt (top * [if para.gothios 0.78 0.72]) top bodyType midHClass
 		[Just FORM-CURSIVE]  : WMidHeightExt [mix [df.adviceStroke 3.25] top (11 / 16)] top bodyType midHClass
 		[Just FORM-CURLY-ASYMMETRIC] : WMidHeightExt top top bodyType midHClass
 		__                   : WMidHeightExt top top bodyType midHClass
@@ -106,7 +106,7 @@ glyph-block Letter-Latin-W : begin
 		local pxBot1 : match bodyType
 			[Just FORM-CURLY]               0.25
 			[Just FORM-CURLY-ASYMMETRIC]    0.3
-			[Just FORM-STRAIGHT]            0.235
+			[Just FORM-STRAIGHT]          : if para.gothios 0.14 0.235
 			[Just FORM-DOUBLE-V]            0.315
 			[Just FORM-ASYMMETRIC]          0.3
 			[Just FORM-CYRL-OMEGA]          0.265

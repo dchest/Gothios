@@ -20,6 +20,8 @@ export function applyMetricOverride(para, mo, argv) {
 	}
 }
 const validMetricOverrideFields = new Set([
+	"gothios",
+	"gothiosAdvance",
 	"cap",
 	"ascender",
 	"xHeight",

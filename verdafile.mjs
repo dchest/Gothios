@@ -682,6 +682,17 @@ const _Entry_GroupWebFonts = task.group("webfont", async (target, gr) => {
 const _Entry_GroupUnhintedWebFonts = task.group("webfont-unhinted", async (target, gr) => {
 	await target.need(GroupWebFontsImpl(gr, true));
 });
+// Rebuild one weight across slopes and widths while keeping the full family CSS.
+task.group("webfont-unhinted-weight", async (target, spec) => {
+	const [gr, weight] = spec.split("/");
+	const [bp] = await target.need(BuildPlanOf(gr));
+	if (!Object.hasOwn(bp.weights, weight)) fail(`Unknown weight '${weight}' for '${gr}'`);
+	const mapping = getSuffixMapping({ [weight]: bp.weights[weight] }, bp.slopes, bp.widths);
+	await target.need(
+		Object.keys(mapping).map(suffix => DistWoff2(gr, makeFileName(gr, suffix), true)),
+		DistWebFontCSS(gr, true),
+	);
+});
 const Entry_GroupFonts = task.group("fonts", async (target, gr) => {
 	await target.need(GroupTtfsImpl(gr, false), GroupWebFontsImpl(gr, false));
 });

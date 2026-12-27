@@ -105,7 +105,7 @@ glyph-block Letter-Latin-Lower-R : begin
 			[Just RMode.HooklessSerifed] : mix df.width rHookRightXFull df.adws
 			__                           : begin rHookRightXFull
 		export : local rHookLeftX : df.width - rHookRightX
-		export : local rHookDepthY : RHook * rHookMultiplier + stroke * rHookSwMultiplier
+		export : local rHookDepthY : (RHook * rHookMultiplier + stroke * rHookSwMultiplier) * [if (para.gothios && mode === RMode.Standard) 1.06 1]
 		export : local rCorX : match mode
 			([Just RMode.CornerHook] || [Just RMode.CornerHookSerifed]) : begin 0
 			__ : CorrectionOMidS * [linreg 72 0.75 108 1 stroke]

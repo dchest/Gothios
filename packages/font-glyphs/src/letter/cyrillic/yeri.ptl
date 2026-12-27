@@ -295,9 +295,10 @@ glyph-block Letter-Cyrillic-Yeri : begin
 		create-glyph "cyrl/yeri.\(suffix)" : glyph-proc
 			include : MarkSet.e
 			local stroke : AdviceStroke2 2 3 XH
-			include : Lc XH SB RightSB stroke
+			local inset : if (para.gothios && !SLAB) [Math.max 0 : ((RightSB - SB) * 0.20 - [HSwToV : 0.25 * stroke]) / 2] 0
+			include : Lc XH (SB + inset) (RightSB - inset) stroke
 			create-forked-glyph "cyrl/yeriBar.\(suffix)" : LetterBarOverlay.l.in
-				x   -- SB
+				x   -- (SB + inset)
 				bot -- ([mix 0 XH YeriBarPos] + stroke / 2)
 				top -- (XH - [if SLAB stroke 0])
 		create-glyph "cyrl/yeri.BGR.\(suffix)" : glyph-proc

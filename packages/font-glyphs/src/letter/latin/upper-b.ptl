@@ -32,7 +32,8 @@ glyph-block Letter-Latin-Upper-B : begin
 		local adaTop : ArchDepthAOf : ArchDepth * 0.9 - (curveLeftBot - curveLeftTop)
 		local adbTop : ArchDepthBOf : ArchDepth * 0.9 - (curveLeftBot - curveLeftTop)
 
-		local xTopArcRight : [mix SB RightSB BArcMix] - OX * 2 + topArcShift
+		local topInset : if (para.gothios && top == XH) ((RightSB - SB) * 0.045) 0
+		local xTopArcRight : [mix SB RightSB BArcMix] - OX * 2 + topArcShift - topInset
 		local yTopArcRight : YSmoothMidR top (bowl - stroke) adaTop adbTop
 		local xBotArcRight : RightSB - OX * 2
 		local yBotArcRight : YSmoothMidR bowl 0 adaBot adbBot

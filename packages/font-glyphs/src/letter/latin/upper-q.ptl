@@ -111,12 +111,13 @@ glyph-block Letter-Latin-Upper-Q : begin
 
 	glyph-block-export QCrossing
 	define [QCrossing df top sw] : begin
-		define k 1.5
-		define cor : DiagCor (k * (df.rightSB - df.middle)) (df.rightSB - df.middle - OX)
-		define shift : XH * (-0.1)
+		define k : if para.gothios 0.94 1.5
+		define right : df.rightSB + [if para.gothios (0.03 * df.width) 0]
+		define cor : DiagCor (k * (df.rightSB - df.middle)) (right - df.middle - OX)
+		define shift : if para.gothios (-0.14 * top) (XH * (-0.1))
 		return : dispiro
 			widths.center (cor * sw)
-			flat df.rightSB shift [heading Upward]
+			flat right shift [heading Upward]
 			curl (df.middle + OX) (k * (df.rightSB - df.middle) + shift) [heading Upward]
 
 	define [QCrossingBaseline df top sw] : begin

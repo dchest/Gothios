@@ -41,7 +41,7 @@ export : define [buildGlyphs para recursive] : begin
 		Stroke          Metrics.Stroke
 		CorrectionOMidX Metrics.CorrectionOMidX
 		TINY            Metrics.TINY
-		Superness       DesignParameters.superness
+		Superness       : if para.gothios 2.05 DesignParameters.superness
 	define BooleFns : BooleKit.SetupBuilders : object
 		globalTransform Metrics.GlobalTransform
 
